@@ -1,0 +1,20 @@
+file,date,cv,public,private,what,made_by,note
+01_stack,2026-12-27,0.83633,0.83778,0.83752,"points model, stumps and trees, stacked",experiments/baselines.ipynb,
+02_public16_ours,2026-12-27,0.83742,0.83861,0.83856,16 public models + our three,scripts/make02.py,
+03_stack46,2026-12-27,0.837713,0.83886,0.83881,+ 26 public models + a public GPT-2 reader,experiments/first_stack.ipynb,
+04_stack100,2026-12-27,0.83786,0.83881,0.83878,+ 54 more public models,scripts/st/sub04.py,CV too high: some files were made on 10 folds
+05_stack100_tokens,2026-12-27,0.83804,0.83879,0.83875,+ 39 public evidence columns,scripts/st/sub04.py,CV too high: the new columns leak labels
+06_clean74,2026-12-28,0.837839,0.83885,0.83882,only models that read the data directly,scripts/st/sub06.py,CV too high: 12 files were made on 10 folds
+07_small4_alone,2026-12-28,0.83714,0.83844,0.83846,"mean of 4 own small networks, no stack",scripts/st/sub_alone.py,
+08_own_only,2026-12-28,0.83739,0.83852,0.83858,stack of our own five models,scripts/st/own.py,best file with only our own models
+09_clean62,2026-12-28,0.837762,0.83888,0.83885,file 06 without the 12 files made on 10 folds,notebooks/01_final_62_models.ipynb,
+10_wide122,2026-12-28,0.837756,0.83887,0.83886,"all 122 models on the same 5 folds, none chosen by its score",notebooks/02_final_122_models.ipynb,
+11_clean62_reader3,2026-12-29,0.837776,0.83890,0.83887,09 + our DistilGPT-2 reader,scripts/st/reader3.py,
+12_wide122_reader3,2026-12-29,0.837769,0.83888,0.83888,10 + our DistilGPT-2 reader,scripts/st/reader3.py,
+13_clean62_readers,2026-12-29,0.837826,0.83897,0.83895,11 + means of 19 own GPT-2 readers and 28 small networks,scripts/st/tpu.py,
+14_wide122_readers,2026-12-29,0.837805,0.83893,0.83893,12 + the same two means,scripts/st/tpu.py,
+15_family_penalties,2026-12-31,0.837841,0.83899,0.83896,"13 and 14 again with one penalty per family of models, mean of the two",notebooks/05_family_penalties_and_blend.ipynb,
+16_blend_three_public_stacks,2026-12-31,,0.83898,0.83896,60 % file 15 + 40 % three public stacks,notebooks/05_family_penalties_and_blend.ipynb,
+17_two_gam_networks,2026-12-31,0.837888,0.83903,0.83900,15 + two public networks that start from a GAM,notebooks/06_two_networks_and_public_stacks.ipynb,
+18_mix_with_public_solus,2026-12-31,0.838004,0.83920,0.83908,30 % file 17 + 70 % two public stacks by anshumansingh001,notebooks/06_two_networks_and_public_stacks.ipynb,competition result: 24th of 3524
+19_fitted_to_public_lb,2026-12-31,,0.84639,0.83257,fitted to the public leaderboard,notebooks/07_fitted_to_the_public_leaderboard.ipynb,an experiment and not a final

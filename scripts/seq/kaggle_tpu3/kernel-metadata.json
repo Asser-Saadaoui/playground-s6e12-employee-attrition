@@ -1,0 +1,20 @@
+{
+ "id": "assersaadaoui/s6e12-gpt2-new-orders-tpu",
+ "title": "S6E12 GPT2 new orders TPU",
+ "code_file": "s6e12-gpt2-new-orders-tpu.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_tpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "uditjain13/employee-attrition-and-hr-analytics-2026",
+  "steubk/gpt2-openai"
+ ],
+ "competition_sources": [
+  "playground-series-s6e12"
+ ],
+ "kernel_sources": [],
+ "model_sources": []
+}

@@ -1,0 +1,6 @@
+from expect import *
+t0 = time.time(); S7 = ("ours", "mamarin", "dimitrios", "vedant", "next2060", "yekenot", "giraffe", "samet"); A, B, nk, sk = load(S7, tokens=True); P = sum(not k.startswith("tok") for k in nk); out = {}
+for tag, cols, C in (("04_stack100", slice(0, P), .1), ("05_stack100_tokens", slice(0, A.shape[1]), 1.)):
+    w = fit_lr(A[:, cols], y, C); t = B[:, cols] @ w[:-1].astype(np.float32) + w[-1]; out[tag] = t; pd.DataFrame({"id": TID, "attrition": 1 / (1 + np.exp(-t.astype(np.float64)))}).to_csv(R + f"subs/{tag}.csv", index=False); print(tag, "weights: sum %.3f, sum of sizes %.1f" % (w[:-1].sum(), np.abs(w[:-1]).sum()), "| spread test %.4f" % t.std(), "| ties", len(t) - len(np.unique(t)))
+for tag, cols, C in (("04_stack100", slice(0, P), .1), ("05_stack100_tokens", slice(0, A.shape[1]), 1.)): o, f = nested(A[:, cols], C); print(tag, "CV", round(auc(o), 6), f.round(5), "%.0f s" % (time.time() - t0), flush=True)
+s3 = pd.read_csv(R + "subs/03_stack46.csv"); assert (s3.id == TID).all(); L3 = np.log(s3.attrition / (1 - s3.attrition)); from scipy.stats import spearmanr; print("rank correlation: 03-04 %.6f, 04-05 %.6f, 03-05 %.6f" % (spearmanr(L3, out["04_stack100"])[0], spearmanr(*out.values())[0], spearmanr(L3, out["05_stack100_tokens"])[0]))

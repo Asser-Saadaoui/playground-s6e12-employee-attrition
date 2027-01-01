@@ -1,0 +1,9 @@
+125 columns {np.str_('lin'): 8, np.str_('tree'): 46, np.str_('mlp'): 16, np.str_('gen'): 50, np.str_('gpt2'): 5} 10 s
+split 0 done [12 s]
+split 1 done [13 s]
+split 2 done [15 s]
+one penalty (now)                      CV 0.837805 | +0.00 0/5 | +0.00 0/5 | +0.00 0/5 | base folds [0.0, 0.0, 0.0, 0.0, 0.0]
+penalty per family                     CV 0.837829 | +2.45 3/5 | +2.86 5/5 | +2.52 5/5 | base folds [3.5, 5.4, 5.3, -1.4, -0.6]
+per family + weaker models tighter     CV 0.837833 | +2.83 3/5 | +3.51 5/5 | +3.34 5/5 | base folds [4.6, 5.4, 6.2, -1.0, -1.0]
+chosen penalties: {np.str_('lin'): 800.4, np.str_('tree'): 495.3, np.str_('mlp'): 189.6, np.str_('gen'): 359.7, np.str_('gpt2'): 8.4} 
+chosen penalties: {np.str_('lin'): 332.0, np.str_('tree'): 389.6, np.str_('mlp'): 127.1, np.str_('gen'): 205.4, np.str_('gpt2'): 9.1} weaker-model factor per 0.001 AUC: 1.68

@@ -1,0 +1,32 @@
+# competition data and other people's prediction files: notebooks/get_data.sh downloads them
+notebooks/data/*
+!notebooks/data/s6e12-distilgpt2-two-readings/
+!notebooks/data/s6e12-many-readers/
+!notebooks/data/s6e12-our-files/
+notebooks/data/s6e12-our-files/submissions/
+
+# written by the notebooks
+notebooks/*.csv
+experiments/*.csv
+
+# working files of the scripts
+scripts/data/
+scripts/original/
+scripts/bank/
+scripts/bank_new/
+scripts/oof/
+scripts/subs/
+scripts/smoke/
+scripts/**/smoke/*
+!scripts/seq/smoke/f16.py
+scripts/**/out*/
+scripts/**/run_*.py
+scripts/gpt2b/run12.py
+scripts/**/*.ipynb
+scripts/**/*.npy
+scripts/**/*.npz
+scripts/**/*.parquet
+
+__pycache__/
+.ipynb_checkpoints/
+.venv/

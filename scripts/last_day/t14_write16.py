@@ -1,0 +1,7 @@
+"""File 16: 60 % file 15 + 40 % shared by three honest public stacks chosen by CV (dhananjayk2609, firefox0331, next2060), mixed as log-odds after giving each the same spread of values as file 15."""
+from gate13 import *; import pandas as pd
+z = np.load(D + "ext15.npz"); S, nm = z["S"].astype(np.float64), list(z["names"]); a = nm.index("ours 15"); tri = [nm.index(k) for k in ("dhananjay", "firefox0331", "next2060")]; t = .6 * S[a] + .4 * S[tri].mean(0)
+TE = pd.read_csv(R + "subs/13_clean62_readers.csv").id; f = R + "subs/16_blend_three_public_stacks.csv"; assert not os.path.exists(f); pd.DataFrame({"id": TE, "attrition": 1 / (1 + np.exp(-t))}).to_csv(f, index=False)
+smp = pd.read_csv([os.path.join(r, x) for r, _, fs in os.walk(R + "data") for x in fs if x == "sample_submission.csv"][0])
+for g in ("13_clean62_readers", "14_wide122_readers", "15_family_penalties", "16_blend_three_public_stacks"): d = pd.read_csv(R + f"subs/{g}.csv"); assert list(d.columns) == list(smp.columns) and (d.id.to_numpy() == smp.id.to_numpy()).all() and d.attrition.between(0, 1).all() and not d.attrition.isna().any(); print(g, len(d), "rows ok, mean %.4f" % d.attrition.mean(), "| distinct values", d.attrition.nunique())
+D_ = {g: pd.read_csv(R + f"subs/{g}.csv").attrition for g in ("13_clean62_readers", "15_family_penalties", "16_blend_three_public_stacks")}; print(pd.DataFrame(D_).corr("spearman").round(6).to_string())

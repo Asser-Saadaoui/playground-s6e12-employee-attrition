@@ -1,0 +1,17 @@
+{
+ "id": "assersaadaoui/s6e12-small-readers-t4-part-2",
+ "title": "S6E12 small readers T4 part 2",
+ "code_file": "s6e12-small-readers-t4-part-2.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [
+  "playground-series-s6e12"
+ ],
+ "kernel_sources": [],
+ "model_sources": []
+}
