@@ -2,6 +2,7 @@
 notebooks/data/*
 !notebooks/data/s6e12-distilgpt2-two-readings/
 !notebooks/data/s6e12-many-readers/
+!notebooks/data/s6e12-gpt2-new-orders-tpu/
 !notebooks/data/s6e12-our-files/
 notebooks/data/s6e12-our-files/submissions/
 

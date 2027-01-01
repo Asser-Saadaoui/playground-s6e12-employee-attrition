@@ -13,6 +13,7 @@ The tests behind the choices, kept as they ran. Only the paths were changed: eve
 | `nll/` | a small network that never sees a label, trained on the laptop |
 | `final/` | writes notebooks 01 and 02 |
 | `last_day/` | 31 December: `t*` penalties and blends (files 15 and 16), `u*` checks of the public networks and stacks (files 17 and 18), `v*` the file fitted to the leaderboard (19), `build_nb*.py` write notebooks 05 to 07 |
+| `late/` | 1 January, after the deadline: files 17 and 18 again with 51 GPT-2 readers (files 20 and 21), `build_nb08.py` writes notebook 08 |
 | `shakeup/` | how many places teams lost between public and private in six earlier competitions |
 | `attach_log.py` | puts the log of a Kaggle run back under the cells of its notebook |
 | `*/kernel-metadata.json` | settings of the Kaggle runs: GPU or TPU, input datasets |

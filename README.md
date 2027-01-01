@@ -39,16 +39,18 @@ The final file is 30 % our own stack and 70 % two public stacks by [anshumansing
 | 17 | 15 + two public networks that start from a GAM | 0.83789 | 0.83903 | 0.83900 |
 | **18** | **30 % file 17 + 70 % two public stacks, the final** | **0.83800** | **0.83920** | **0.83908** |
 | 19 | fitted to the public leaderboard, an experiment | | 0.84639 | 0.83257 |
+| 20 | 17 with 51 GPT-2 readers instead of 19, late | 0.83789 | 0.83905 | 0.83900 |
+| 21 | 18 with the same 51 readers, late | 0.83800 | 0.83921 | 0.83908 |
 
-\* too high: models made on 10 folds or a label leak inside. Files 17 and 18 were the two finals. Dates, sources and the full file names are in [`scores.csv`](scores.csv).
+\* too high: models made on 10 folds or a label leak inside. Files 17 and 18 were the two finals. Files 20 and 21 were sent on 1 January, after the deadline, and don't count for the ranking. Dates, sources and the full file names are in [`scores.csv`](scores.csv).
 
 ## What we learned
 
 ![CV and private score of the submitted files](cv_and_private.png)
 
-- **A clean CV is a good guide.** Over 17 files, the rank correlation between CV and private score is 0.64. Without the three files with a flawed CV it is 0.99.
+- **A clean CV is a good guide.** Over the 17 files with a CV that were sent before the deadline, the rank correlation between CV and private score is 0.64. Without the three files with a flawed CV it is 0.99.
 - **The public score can be fitted.** File 19 had our best public score and our worst private one. 333 other teams had a public score above 0.8405, and 327 of them finished below us.
-- **A new kind of model helps, more copies do not.** Gains in the stack, in units of 0.00001 AUC:
+- **A new kind of model helps, more copies do not.** With 32 more GPT-2 readers (files 20 and 21) both private scores stayed the same. Gains in the stack, in units of 0.00001 AUC:
 
 | Step | Gain in CV |
 |---|---:|
@@ -56,6 +58,7 @@ The final file is 30 % our own stack and 70 % two public stacks by [anshumansing
 | a second one with the same recipe | +1.8 |
 | our DistilGPT-2 reader, columns in reversed order | +1.4 |
 | mean of 19 own GPT-2 readers | +4.1 |
+| mean of 51 own GPT-2 readers instead of 19 | +0.3 |
 | one penalty per family of models | +1.4 |
 | two public networks that start from a GAM | +4.8 |
 | mix with two public stacks | +11.7 |
@@ -77,6 +80,7 @@ In [`notebooks/`](notebooks/), with their outputs:
 | `05_family_penalties_and_blend` | files 15 and 16 | laptop, 4 min |
 | **`06_two_networks_and_public_stacks`** | **files 17 and 18, the competition result** | laptop, 4 min |
 | `07_fitted_to_the_public_leaderboard` | file 19 | laptop, 2 min |
+| `08_fifty_one_gpt2_readers` | files 20 and 21, sent after the deadline | laptop, 4 min |
 
 In [`experiments/`](experiments/):
 
@@ -88,7 +92,7 @@ In [`experiments/`](experiments/):
 | `small_networks_t4` | small networks that write the row, two T4: file 07 |
 | `fill_in_transformer` | a transformer that first learns to fill in hidden values, used in file 08 |
 | `surprise_of_every_value` | how surprising each value is for that transformer |
-| `gpt2_new_orders_tpu` | 32 more GPT-2 readers with new column orders, mean 0.83766. Finished after the deadline, never tested in the stack |
+| `gpt2_new_orders_tpu` | 32 more GPT-2 readers with new column orders, mean 0.83766. Finished after the deadline, used in notebook 08 |
 | `not_run/` | five notebooks that were prepared but never ran |
 
 ## Folders
@@ -98,10 +102,10 @@ In [`experiments/`](experiments/):
 | `notebooks/` | the main notebooks, `get_data.sh`, and in `data/` the predictions of our own networks |
 | `experiments/` | the other notebooks |
 | `scripts/` | the tests behind the choices, see [`scripts/README.md`](scripts/README.md) |
-| `submissions/` | the 19 submitted files, compressed |
+| `submissions/` | the 21 submitted files, compressed |
 | `scores.csv` | CV, public and private score of every file |
 
-The competition data and the prediction files of other people are not in the repository: `get_data.sh` downloads them from Kaggle. For the 19 GPT-2 readers and the 28 small networks only the two means are stored, so notebooks 05 and 06 print one reader where the saved output shows 19. The files they write are the same. The single predictions are the output of notebook 04.
+The competition data and the prediction files of other people are not in the repository: `get_data.sh` downloads them from Kaggle. Of our GPT-2 readers (19 and 32) and the 28 small networks only the means are stored. So notebooks 05, 06 and 08 print one reader where the saved output shows 19 or 32, and 08 leaves out its chart. The files they write are the same. The single predictions are the outputs of notebook 04 and of `gpt2_new_orders_tpu`.
 
 ## Run it
 
@@ -112,7 +116,7 @@ source .venv/bin/activate
 bash notebooks/get_data.sh        # about 1.7 GB
 ```
 
-The download needs a Kaggle login, and the competition joined on its page. Then open notebook 01, 02, 05, 06 or 07 with the `.venv` kernel and run all the cells. Each one needs about 5 GB of memory, so run one at a time.
+The download needs a Kaggle login, and the competition joined on its page. Then open notebook 01, 02, 05, 06, 07 or 08 with the `.venv` kernel and run all the cells. Each one needs about 5 GB of memory, so run one at a time.
 
 The networks (03, 04 and most experiments) run on Kaggle with a GPU or a TPU. The settings of each run are in the `kernel-metadata.json` files in `scripts/`. The GPT-2 readers also need the [5,000 original rows](https://www.kaggle.com/datasets/uditjain13/employee-attrition-and-hr-analytics-2026) as an input and, on the TPU, [GPT-2](https://www.kaggle.com/datasets/steubk/gpt2-openai).
 

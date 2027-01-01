@@ -18,3 +18,5 @@ file,date,cv,public,private,what,made_by,note
 17_two_gam_networks,2026-12-31,0.837888,0.83903,0.83900,15 + two public networks that start from a GAM,notebooks/06_two_networks_and_public_stacks.ipynb,
 18_mix_with_public_solus,2026-12-31,0.838004,0.83920,0.83908,30 % file 17 + 70 % two public stacks by anshumansingh001,notebooks/06_two_networks_and_public_stacks.ipynb,competition result: 24th of 3524
 19_fitted_to_public_lb,2026-12-31,,0.84639,0.83257,fitted to the public leaderboard,notebooks/07_fitted_to_the_public_leaderboard.ipynb,an experiment and not a final
+20_own_stack_51_readers,2027-01-01,0.837892,0.83905,0.83900,17 with the mean of 51 own GPT-2 readers instead of 19,notebooks/08_fifty_one_gpt2_readers.ipynb,sent after the deadline
+21_mix_51_readers,2027-01-01,0.838005,0.83921,0.83908,18 with the same 51 readers,notebooks/08_fifty_one_gpt2_readers.ipynb,sent after the deadline

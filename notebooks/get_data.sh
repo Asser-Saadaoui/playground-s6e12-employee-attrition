@@ -27,7 +27,7 @@ file() {
     if [ -e "$3/$2.zip" ]; then unzip -oq "$3/$2.zip" -d "$(dirname "$3/$2")"; rm "$3/$2.zip"; fi
 }
 
-# notebook 06: two networks and two stacks by anshumansingh001
+# notebooks 06 and 08: two networks and two stacks by anshumansingh001
 d=s6e12-endgame-r383-r385
 if step $d; then
     for k in tabm_k16 plr_swiglu_resmlp; do for s in oof test; do file anshumansingh001/$d "r383/383_clean_gam_offset_${k}_3s_$s.npy" $d; done; done

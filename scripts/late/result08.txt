@@ -1,0 +1,8 @@
+| File | What it is | CV | Public | Private |
+|---|---|---:|---:|---:|
+| `17_two_gam_networks` | our own stack, 19 readers | 0.837888 | 0.83903 | 0.83900 |
+| `20_own_stack_51_readers` | the same with 51 readers | 0.837892 | 0.83905 | 0.83900 |
+| `18_mix_with_public_solus` | the final: 30 % file 17 + 70 % two public stacks | 0.838004 | 0.83920 | 0.83908 |
+| `21_mix_51_readers` | the same with 51 readers | 0.838005 | 0.83921 | 0.83908 |
+
+Both private scores stay where they were. The rule below is not met: 51 readers add +0.2 to file 13, and +1 was needed.
