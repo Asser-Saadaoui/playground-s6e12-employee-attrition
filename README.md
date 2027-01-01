@@ -72,7 +72,7 @@ In [`notebooks/`](notebooks/), with their outputs:
 |---|---|---|
 | `01_final_62_models` | file 09 | laptop, 3 min |
 | `02_final_122_models` | file 10 | laptop, 4 min |
-| `03_gpt2_reader` | the DistilGPT-2 reader of files 11 and 12 | Kaggle, two T4, 10.7 h |
+| `03_gpt2_reader` | the DistilGPT-2 reader of files 11 and 12 | Kaggle, T4 x2, 10.7 h |
 | `04_nineteen_gpt2_readers_tpu` | 19 GPT-2 readers and 28 small networks, for files 13 and 14 | Kaggle, TPU, 8 h |
 | `05_family_penalties_and_blend` | files 15 and 16 | laptop, 4 min |
 | **`06_two_networks_and_public_stacks`** | **files 17 and 18, the competition result** | laptop, 4 min |
@@ -109,10 +109,10 @@ The competition data and the prediction files of other people are not in the rep
 uv venv --python 3.13
 uv pip install -r requirements.txt
 source .venv/bin/activate
-bash notebooks/get_data.sh        # about 1.7 GB, needs a Kaggle login and the competition joined
+bash notebooks/get_data.sh        # about 1.7 GB
 ```
 
-Then open notebook 01, 02, 05, 06 or 07 with the `.venv` kernel and run all the cells. Each one needs about 5 GB of memory, so run one at a time.
+The download needs a Kaggle login, and the competition joined on its page. Then open notebook 01, 02, 05, 06 or 07 with the `.venv` kernel and run all the cells. Each one needs about 5 GB of memory, so run one at a time.
 
 The networks (03, 04 and most experiments) run on Kaggle with a GPU or a TPU. The settings of each run are in the `kernel-metadata.json` files in `scripts/`. The GPT-2 readers also need the [5,000 original rows](https://www.kaggle.com/datasets/uditjain13/employee-attrition-and-hr-analytics-2026) as an input and, on the TPU, [GPT-2](https://www.kaggle.com/datasets/steubk/gpt2-openai).
 
